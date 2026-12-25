@@ -1,112 +1,116 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-gb" lang="en" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:fb="http://www.facebook.com/2008/fbml" itemscope itemtype="http://schema.org/Map">
-
+<html lang="ko">
 <head>
-<title>OII Network Visualisation Example</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,user-scalable=no" />
-<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-
-
-<!--[if IE]><script type="text/javascript" src="js/excanvas.js"></script><![endif]--> <!-- js/default.js -->
-  <script src="js/jquery/jquery.min.js" type="text/javascript"></script>
-  <script src="js/sigma/sigma.min.js" type="text/javascript" language="javascript"></script>
-    <script src="js/sigma/sigma.parseJson.js" type="text/javascript" language="javascript"></script>
-  <script src="js/fancybox/jquery.fancybox.pack.js" type="text/javascript" language="javascript"></script>
-  <script src="js/main.js" type="text/javascript" language="javascript"></script>
-
-  <link rel="stylesheet" type="text/css" href="js/fancybox/jquery.fancybox.css"/>
-  <link rel="stylesheet" href="css/style.css" type="text/css" media="screen" />
-  <link rel="stylesheet" media="screen and (max-height: 770px)" href="css/tablet.css" />
-</head>
-
-
-<body>
-  <div class="sigma-parent">
-    <div class="sigma-expand" id="sigma-canvas"></div>
-  </div>
-<div id="mainpanel">
-  <div class="col">
-		<div id="maintitle"></div>
-    <div id="title"></div>
-    <div id="titletext"></div>
-    <div class="info cf">
-      <dl>
-        <dt class="moreinformation"></dt>
-        <dd class="line"><a href="#information" class="line fb">More about this visualisation</a></dd>
-      </dl>
-    </div>
-<div id="legend">
-	<div class="box">
-		<h2>Legend:</h2>
-		<dl>
-		<dt class="node"></dt>
-		<dd></dd>
-		<dt class="edge"></dt>
-		<dd></dd>
-		<dt class="colours"></dt>
-		<dd></dd>		
-		</dl>
-	</div>
-</div> 
-    <div class="b1">
-    <form>
-      <div id="search" class="cf"><h2>Search:</h2>
-        <input type="text" name="search" value="Search by name" class="empty"/><div class="state"></div>
-        <div class="results"></div>
-      </div>
-      <div class="cf" id="attributeselect"><h2>Group Selector:</h2>
-        <div class="select">Select Group</div>
-	<div class="list cf"></div>
-      </div>
-    </form>
-    </div>
-  </div>
-  <div id="information">
-  </div>
-</div>
-	<div id="zoom">
-  		<div class="z" rel="in"></div> <div class="z" rel="out"></div> <div class="z" rel="center"></div>
-	</div>
-	<div id="copyright">
-		<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/3.0/"><img alt="Creative Commons License" style="border-width:0" src="images/CC.png" /></a></div>
-	</div>
-<div id="attributepane">
-<div class="text">
-	<div title="Close" class="left-close returntext"><div class="c cf"><span>Return to the full network</span></div></div>	
-<div class="headertext">
-	<span>Information Pane</span>
-</div>	
-  <div class="nodeattributes">
-    <div class="name"></div>
-	<div class="data"></div>
-    <div class="p">Connections:</div>
-    <div class="link">
-      <ul>
-      </ul>
-    </div>
-  </div>
-	</div>
-</div>
-<div id="developercontainer">
-	<a href="http://www.oii.ox.ac.uk" title="Oxford Internet Institute"><div id="oii"><span>OII</span></div></a>
-	<a href="http://jisc.ac.uk" title="JISC"><div id="jisc"><span>JISC</span></div></a>	
-</div>
-<script type="text/javascript">
-
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-21293169-4']);
-  _gaq.push(['_setDomainName', 'none']);
-  _gaq.push(['_setAllowLinker', true]);
-  _gaq.push(['_trackPageview']);
-
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해동원류 법맥 네트워크</title>
+<meta name="description" content="1764년 사암 채영이 엮은 『서역중화해동불조원류』 해동원류에 실린 승려들의 사승 관계를 계보도, 판면, 명단으로 살펴봅니다.">
+<meta name="theme-color" content="#6E2C27">
+<meta property="og:type" content="website">
+<meta property="og:title" content="해동원류 법맥 네트워크">
+<meta property="og:description" content="『서역중화해동불조원류』에 실린 조선 승려들의 사승 관계">
+<meta property="og:url" content="https://2hixun.github.io/DharmaLineage/">
+<meta property="og:image" content="https://2hixun.github.io/DharmaLineage/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://2hixun.github.io/DharmaLineage/">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=LXGW+WenKai+TC&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/app.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"『서역중화해동불조원류』 해동원류 법맥 네트워크 데이터","alternateName":"Data on the Dharma Lineage Network of the Haedong-wonlyu","description":"1764년 사암 채영이 편찬한 『서역중화해동불조원류』 해동원류에 기록된 승려와 사승 관계 데이터","creator":{"@type":"Person","name":"장지훈"},"url":"https://2hixun.github.io/DharmaLineage/","license":"https://creativecommons.org/licenses/by-nc-sa/3.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/2hixun/DharmaLineage_forReaders"}]}
 </script>
+</head>
+<body data-view="map">
+<header id="pillar">
+  <a class="title" href="#/"><span class="hj" lang="zh-Hant">海東源流</span><span class="sr" data-t="siteTitle">해동원류 법맥 네트워크</span></a>
+  <nav data-t="navLabel" data-attr="aria-label">
+    <a href="#/" data-view="map" data-t="nav.map">계보도</a>
+    <a href="#/page" data-view="page" data-t="nav.page">판면</a>
+    <a href="#/relation" data-view="relation" data-t="nav.relation">관계</a>
+    <a href="#/list" data-view="list" data-t="nav.list">명단</a>
+    <a href="#/stats" data-view="stats" data-t="nav.stats">통계</a>
+    <a href="#/about" data-view="about" data-t="nav.about">안내</a>
+  </nav>
+  <button id="lang" type="button" data-t="langSwitch">English</button>
+</header>
+
+<main>
+  <div id="stage">
+    <canvas id="map" tabindex="0" role="img" data-t="mapAria" data-attr="aria-label"></canvas>
+    <div id="hover" hidden></div>
+    <div id="lead">
+      <h1 data-t="siteTitle">해동원류 법맥 네트워크</h1>
+      <p id="intro"></p>
+      <div id="search"></div>
+      <div id="options"></div>
+      <p id="banner" hidden></p>
+    </div>
+    <div id="legend"></div>
+    <div id="zoom"></div>
+    <aside id="panel" hidden>
+      <div class="panel-bar">
+        <button id="panel-size" type="button" data-t="expand" data-attr="aria-label"><i></i></button>
+        <button id="panel-close" type="button" data-t="close">닫기</button>
+      </div>
+      <div id="panel-body"></div>
+    </aside>
+    <p id="status" role="status" data-t="loading">법맥 자료를 불러오는 중입니다.</p>
+    <noscript><p id="noscript">이 사이트를 보려면 자바스크립트를 켜 주세요. 자료는 <a href="https://github.com/2hixun/DharmaLineage_forReaders">GitHub 저장소</a>에서 CSV로 받을 수 있습니다.</p></noscript>
+  </div>
+
+  <div id="content" hidden>
+    <div id="slot"></div>
+    <article id="about" class="view about-view" hidden>
+      <div data-lang="ko">
+        <h1>안내</h1>
+        <p class="lead">이 그래프는 편양 문파의 제자 사암 채영(獅巖采永)이 편찬하여 1764년 완주 송광사에서 간행한 불교 사서 『서역중화해동불조원류』의 ‘해동원류’에 실린 <span data-count></span>명의 승려와 그 법맥을 시각화한 것입니다.</p>
+
+        <h2>저본과 이본</h2>
+        <p>『불조원류』는 현재 동국대학교 불교학술원 불교기록문화유산아카이브, 규장각 한국학연구원, 국립중앙도서관, 용화사 묵담유물관, 고려대학교 중앙도서관에서 소장 및 제공하고 있습니다. 이 네트워크는 위 기관에 소장된 이본 가운데 사암본에 해당하는 14종을 검토한 뒤, 가장 온전한 인출본인 <a href="https://kabc.dongguk.edu/viewer/view?dataId=ABC_NC_08185_0001&amp;imgId=ABC_NC_08185_0001_0001" target="_blank" rel="noopener noreferrer">불교기록문화유산아카이브 제공 김자현 소장본</a>(동국대Ⓐ)을 바탕으로 만들었습니다. ‘가장 온전한 본’이란 다른 본과 견주어 인출 과정에서 누락되거나, 인출 후 절취·도말 등의 수정이 없는 본을 말합니다.</p>
+        <p>승려마다 생몰년, 협주의 원문과 번역문, 비고를 제공합니다. 비고에는 협주 내용의 오류, 협주에 대한 주석, 이본별 삭제·미인출 여부를 적었습니다.</p>
+        <dl class="editions">
+          <div><dt><a href="https://kabc.dongguk.edu/viewer/view?dataId=ABC_NC_01184_0001" target="_blank" rel="noopener noreferrer">동국대Ⓑ</a></dt><dd>불교기록문화유산아카이브에서 제공하는 본 중 표지 오른쪽 아래에 ‘泉隱寺’를 첨기한 본</dd></div>
+          <div><dt><a href="https://kabc.dongguk.edu/viewer/view?dataId=ABC_NC_03102_0001" target="_blank" rel="noopener noreferrer">동국대Ⓒ</a></dt><dd>불교기록문화유산아카이브에서 제공하는 본 중 표지 오른쪽 아래에 ‘主福慧’를 첨기한 본</dd></div>
+          <div><dt>고려대Ⓐ</dt><dd>고려대학교 도서관 청구기호 ‘화산 C3 A104’</dd></div>
+          <div><dt><a href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GR30520_00" target="_blank" rel="noopener noreferrer">규장각Ⓐ</a></dt><dd>규장각 한국학연구원 청구기호 ‘古1723-1’</dd></div>
+        </dl>
+        <p>규장각Ⓐ는 <a href="https://kabc.dongguk.edu/viewer/view?dataId=ABC_NC_06975_0001&amp;imgId=ABC_NC_06975_0001_0001" target="_blank" rel="noopener noreferrer">동국대Ⓓ</a>(청구기호 ‘D210.92 채 64 ㅅ.3’), 동국대Ⓔ(청구기호 ‘<a href="https://kabc.dongguk.edu/viewer/view?dataId=ABC_NC_01787_0001" target="_blank" rel="noopener noreferrer">D210.92채64ㅅv.1</a>, <a href="https://kabc.dongguk.edu/viewer/view?dataId=ABC_NC_06974_0001&amp;imgId=ABC_NC_06974_0001_0001" target="_blank" rel="noopener noreferrer">v.2</a>’), 국중도Ⓐ(청구기호 ‘위창古1725-11’), 국중도Ⓑ(한古朝21-100)와 인쇄 형태가 같은 인출본입니다. 비고에 ‘규장각Ⓐ-인쇄되지 않음’이라고 적혀 있다면 이 이본들에도 인쇄되어 있지 않다는 뜻입니다.</p>
+
+        <h2>그림 읽는 법</h2>
+        <p>선은 스승에서 제자로 이어지고, 점은 제자가 많을수록 큽니다. ‘세대순’ 배치에서는 중심에서 바깥으로 갈수록 뒤 세대입니다. ‘논문 배치’는 논문에서 Gephi로 출력한 배치를 그대로 옮긴 것입니다.</p>
+        <p>색으로 나눈 ‘송운 문하’, ‘편양 문하’ 등은 해당 승려에게서 이어지는 법손 전체를 법맥을 따라 묶은 것으로, 원문의 문파 표제와는 범위가 다를 수 있습니다. 세대는 청허 휴정과 부휴 선수의 제자를 1세로 셉니다. 원문에 표기된 세대가 자료에 있으면 그 값을 우선합니다.</p>
+        <p>스승이 둘로 기록된 승려는 두 선을 모두 그리되, 색과 세대는 한쪽 스승을 기준으로 정했습니다.</p>
+
+        <h2>찾는 법</h2>
+        <p>이름은 띄어 쓰지 않아도 되고, 한자(淸虛)와 이체자(清虚), 초성(ㅊㅎㅎㅈ), 로마자(Cheongheo)로도 찾을 수 있습니다. 키보드에서는 <kbd>/</kbd> 키로 검색창을 열고, 계보도를 고른 상태에서 화살표 키로 스승과 제자 사이를 오갈 수 있습니다. 로마자는 국어의 로마자 표기법에 따라 자동으로 바꾼 것입니다.</p>
+
+        <h2>인용과 자료</h2>
+        <p>작업 과정은 다음 논문에 자세히 적었습니다. 인용할 때에도 이 논문을 밝혀 주세요.</p>
+        <p class="cite">장지훈, <a href="https://journal.kabs.re.kr/media/sites/ksbs/2026-086-00/N0060860012/N0060860012.pdf" target="_blank" rel="noopener noreferrer">「조선 후기 승려 법맥 네트워크 설계: 사암 채영 찬 『서역중화해동불조원류』의 해동원류를 대상으로」</a>, 『불교학연구』 86, 불교학연구회, 2026.</p>
+        <p>노드와 엣지 데이터, Gephi 파일은 <a href="https://github.com/2hixun/DharmaLineage_forReaders" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>에서 받을 수 있습니다. <a href="#/list">명단</a>에서는 고른 승려만 CSV로 받을 수 있습니다. 잘못된 곳을 찾으면 승려 정보 아래의 ‘오류 알리기’로 알려 주세요.</p>
+        <p>이 저작물은 <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank">CC BY-NC-SA 3.0</a>에 따라 이용할 수 있습니다.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <h1>About</h1>
+        <p class="lead">This site maps the <span data-count></span> monks and the dharma lineages recorded in the Haedong-wonlyu (海東源流), part of the Seoyeogjunghwa-haedongbuljowonlyu (西域中華海東佛祖源流). Saam Chaeyeong (獅巖采永), a monk of the Pyeonyang line, compiled the work, which was printed at Songgwangsa in Wanju in 1764.</p>
+        <h2>Source text</h2>
+        <p>Fourteen copies of the Saam edition held in Korean collections were compared. The data follows the most complete of them, the <a href="https://kabc.dongguk.edu/viewer/view?dataId=ABC_NC_08185_0001&amp;imgId=ABC_NC_08185_0001_0001" target="_blank" rel="noopener noreferrer">copy owned by Kim Jahyun</a>, available through the Archives of Buddhist Culture at Dongguk University. It has no omissions in printing and no names cut out or blotted out afterwards. Notes on each monk, in Korean, record where other copies lack a name.</p>
+        <h2>Reading the map</h2>
+        <p>Lines run from teacher to disciple, and a larger dot means more disciples. In the layout by generation, later generations lie farther from the center. The layout “as published” is the Gephi layout from the article.</p>
+        <p>The colored lines, such as the Pyeonyang line, group everyone descended from that teacher. They may not match the section headings printed in the source. Generations are counted from the disciples of Cheongheo Hyujeong and Buhyu Seonsu as the first, unless the data gives the generation printed in the source.</p>
+        <h2>Finding a monk</h2>
+        <p>Search by romanized name, Korean name or Chinese characters, including common variant characters. Press <kbd>/</kbd> to open the search box. With the map focused, the arrow keys move between teacher and disciples. Romanized names are generated automatically under the Revised Romanization of Korean, so established spellings may differ.</p>
+        <h2>Citation and data</h2>
+        <p class="cite">Jang, Jihoon. 2026. <a href="https://journal.kabs.re.kr/media/sites/ksbs/2026-086-00/N0060860012/N0060860012.pdf" target="_blank" rel="noopener noreferrer">“Design of a Dharma Lineage Network for Late Joseon Monks”</a> (in Korean). Korea Journal of Buddhist Studies 86.</p>
+        <p>The data tables and the Gephi file are in the <a href="https://github.com/2hixun/DharmaLineage_forReaders" target="_blank" rel="noopener noreferrer">GitHub repository</a>. The <a href="#/list">Monks</a> view exports any selection as CSV.</p>
+        <p>This work is available under <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank">CC BY-NC-SA 3.0</a>.</p>
+      </div>
+    </article>
+  </div>
+</main>
 </body>
 </html>
