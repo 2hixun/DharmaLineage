@@ -52,6 +52,12 @@ test('바뀐 이름과 원문 정보 필드를 읽는다', () => {
   assert.equal(m.byId.get('3').generation, 7);
 });
 
+test('합쳐진 승려의 예전 주소는 남은 승려로 이어진다', () => {
+  const m = buildModel({ nodes: [{ id: '954', label: '상암 서헌', attributes: {} }], edges: [] });
+  assert.equal(m.byId.get('955').id, '954');
+  assert.equal(m.monks.length, 1);
+});
+
 test('순환이 있는 자료에서도 끝난다', () => {
   const m = buildModel({ nodes: ['1', '2'].map((id) => ({ id, label: id, attributes: {} })), edges: [{ source: '1', target: '2' }, { source: '2', target: '1' }] });
   assert.equal(m.monks.length, 2);

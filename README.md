@@ -25,7 +25,7 @@
 
 | 이름 | 뜻 |
 |---|---|
-| `school` | 원문의 문파 표제 |
+| `school` | 원문의 문파 표제. 자기 표제가 없는 승려는 표제가 있는 가장 가까운 윗대 스승의 것을 따릅니다. |
 | `generation`, `generationBase` | 원문에 표기된 세대와 그 기준(청허 또는 부휴). 없으면 법맥을 따라 셉니다. |
 | `folio`, `imageNo` | 원문 면, 동국대Ⓐ 뷰어의 이미지 번호 |
 | `authorityId`, `authorityMatch` | DILA 인명규범 id, `confirmed` 또는 `candidate` |

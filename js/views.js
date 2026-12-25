@@ -2,7 +2,8 @@
 import { h, toast, saveFile } from './dom.js';
 import { t, num, lang } from './i18n.js';
 import { BRANCHES, BRANCH, lineage, relation, descendants, search } from './model.js';
-import { nameOf, monkLink, hrefOf, branchName, branchDot, lifeText } from './names.js';
+import { nameOf, monkLink, hrefOf, branchName, schoolName, branchDot, lifeText } from './names.js';
+import { displayName, romanize } from './text.js';
 import { monkPicker } from './picker.js';
 
 const KABC = 'https://kabc.dongguk.edu/viewer/view?dataId=';
@@ -42,6 +43,7 @@ export function monkPanel(m, { root }) {
     u.searchParams.set('body', `승려: ${m.name}(${m.hanja}), id ${m.id}\n주소: ${location.href}\n\n고칠 내용:\n\n근거(원문 면수, 이본, 문헌):\n`);
     return u.href;
   };
+  const former = [...new Set(m.oldLabels.map(displayName))].filter((x) => x !== m.name).map((x) => (lang === 'en' ? `${romanize(x)} ${x}` : x));
   let genNote = null;
   if (m.printedGeneration != null) {
     genNote = m.computedGeneration != null && m.computedGeneration !== m.printedGeneration ? t.genDiffers(m.computedGeneration) : t.genPrinted;
@@ -53,12 +55,14 @@ export function monkPanel(m, { root }) {
       h('h2', { tabindex: '-1' }, nameOf(m)),
       lang === 'en' ? h('p', { cls: 'monk-alt' }, m.name) : null),
     h('dl', { cls: 'facts' },
-      m.school || m.branch !== 'other' ? fact(t.school, branchDot(m), m.school || branchName(m)) : null,
+      m.branch !== 'other' ? fact(t.line, branchDot(m), branchName(m)) : null,
+      m.school ? fact(t.school, schoolName(m.school)) : null,
       m.generation != null ? fact(t.generation, generationText(m), h('small', {}, genNote)) : null,
       life ? fact(t.life, life) : null,
       fact(t.disciples, m.disciples.length ? t.withDesc(num(m.disciples.length), num(m.descendantCount)) : t.noDisc),
       m.folio ? fact(t.folio, m.imageNo
         ? out(`${KABC}ABC_NC_08185_0001&imgId=ABC_NC_08185_0001_${m.imageNo}`, `${m.folio} ${t.viewImage}`) : m.folio) : null,
+      former.length ? fact(t.formerName, former.join(', ')) : null,
       m.authorityId ? fact(t.authority, out(`https://authority.dila.edu.tw/person/?fromInner=${encodeURIComponent(m.authorityId)}`, `${t.dila} ${m.authorityId}`),
         m.authorityMatch === 'confirmed' ? null : h('small', {}, t.candidate)) : null),
     h('div', { cls: 'actions' },
@@ -164,7 +168,7 @@ const csvCell = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"
 
 export function listView(model, params, { showOnMap }) {
   const state = {
-    q: params.get('q') ?? '', branch: params.get('branch') ?? '', gen: params.get('gen') ?? '', under: params.get('under') ?? '',
+    q: params.get('q') ?? '', branch: params.get('branch') ?? '', school: params.get('school') ?? '', gen: params.get('gen') ?? '', under: params.get('under') ?? '',
     has: new Set((params.get('has') ?? '').split(',').filter(Boolean)), sort: params.get('sort') ?? '',
   };
   const under = model.byId.get(state.under);
@@ -174,6 +178,7 @@ export function listView(model, params, { showOnMap }) {
     life: (a, b) => (a.birthYear ?? a.deathYear ?? 9999) - (b.birthYear ?? b.deathYear ?? 9999), disc: (a, b) => b.disciples.length - a.disciples.length,
     desc: (a, b) => b.descendantCount - a.descendantCount,
   };
+  const schools = [...new Set(model.monks.map((m) => m.school).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
   let rows = [];
   const body = h('tbody');
   const count = h('p', { cls: 'count', role: 'status' });
@@ -181,14 +186,14 @@ export function listView(model, params, { showOnMap }) {
   const sentinel = h('div', { cls: 'sentinel' });
   const row = (m) => h('tr', {},
     h('th', { scope: 'row' }, h('a', { href: hrefOf(m) }, nameOf(m))), h('td', { cls: 'hj' }, m.hanja),
-    h('td', {}, branchDot(m), m.school || branchName(m)), h('td', { cls: 'n' }, m.generation != null ? t.genN(m.generation) : ''),
+    h('td', {}, branchDot(m), branchName(m)), schools.length ? h('td', {}, schoolName(m.school)) : null, h('td', { cls: 'n' }, m.generation != null ? t.genN(m.generation) : ''),
     h('td', {}, m.teachers.map((x, i) => [i ? ', ' : '', h('a', { href: hrefOf(x) }, nameOf(x))])),
     h('td', { cls: 'n' }, m.disciples.length ? num(m.disciples.length) : ''), h('td', { cls: 'n' }, m.descendantCount ? num(m.descendantCount) : ''), h('td', {}, lifeText(m)));
   const grow = () => { const n = body.children.length; body.append(...rows.slice(n, n + 120).map(row)); };
   const update = () => {
     const pool = state.q.trim() ? search(model, state.q) : model.monks;
     const below = under && descendants(under);
-    rows = pool.filter((m) => (!state.branch || m.branch === state.branch) && (!state.gen || String(m.generation) === state.gen)
+    rows = pool.filter((m) => (!state.branch || m.branch === state.branch) && (!state.school || m.school === state.school) && (!state.gen || String(m.generation) === state.gen)
       && (!below || below.has(m)) && [...state.has].every((k) => !tests[k] || tests[k](m)));
     if (sorts[state.sort]) rows = [...rows].sort(sorts[state.sort]);
     body.replaceChildren();
@@ -199,7 +204,7 @@ export function listView(model, params, { showOnMap }) {
     for (const b of buttons) b.disabled = !rows.length;
     heads.forEach((b) => b.parentElement.setAttribute('aria-sort', b.dataset.sort === state.sort ? (['disc', 'desc'].includes(state.sort) ? 'descending' : 'ascending') : 'none'));
     const p = new URLSearchParams();
-    for (const k of ['q', 'branch', 'gen', 'under', 'sort']) if (state[k]) p.set(k, state[k]);
+    for (const k of ['q', 'branch', 'school', 'gen', 'under', 'sort']) if (state[k]) p.set(k, state[k]);
     if (state.has.size) p.set('has', [...state.has].join(','));
     history.replaceState(null, '', `#/list${p.size ? `?${p}` : ''}`);
   };
@@ -210,14 +215,14 @@ export function listView(model, params, { showOnMap }) {
     heads.push(b);
     return h('th', { scope: 'col', cls }, b);
   };
-  const table = h('table', { cls: 'monks' }, h('thead', {}, h('tr', {}, th(t.name, 'name'), th(t.hanja), th(t.school), th(t.generation, 'gen', 'n'), th(t.teacher), th(t.disciples, 'disc', 'n'), th(t.descend, 'desc', 'n'), th(t.life, 'life'))), body);
+  const table = h('table', { cls: 'monks' }, h('thead', {}, h('tr', {}, th(t.name, 'name'), th(t.hanja), th(t.line), schools.length ? th(t.school) : null, th(t.generation, 'gen', 'n'), th(t.teacher), th(t.disciples, 'disc', 'n'), th(t.descend, 'desc', 'n'), th(t.life, 'life'))), body);
   const select = (label, key, options) => h('label', { cls: 'field' }, h('span', {}, label), h('select', { onchange: (e) => { state[key] = e.target.value; update(); } },
     h('option', { value: '' }, t.all), options.map(([v, text]) => h('option', { value: v, selected: v === state[key] }, text))));
   const gens = [...new Set(model.monks.map((m) => m.generation).filter((g) => g != null))].sort((a, b) => a - b);
   const text = h('input', { type: 'search', value: state.q, oninput: (e) => { state.q = e.target.value; update(); } });
   const save = () => {
-    const cols = ['id', 'label', 'hanzi', 'branch', 'school', 'generation', 'generationSource', 'folio', 'teachers', 'teacherIds', 'disciples', 'descendants', 'birthDate', 'deathDate', 'originAnnotation', 'transAnnotation', 'note'];
-    const lines = rows.map((m) => [m.id, m.label, m.hanja, branchName(m), m.school, m.generation, m.generation == null ? '' : m.printedGeneration != null ? 'printed' : 'computed', m.folio,
+    const cols = ['id', 'label', 'hanzi', 'branch', 'school', 'generation', 'generationSource', 'folio', 'authorityId', 'authorityMatch', 'teachers', 'teacherIds', 'disciples', 'descendants', 'birthDate', 'deathDate', 'originAnnotation', 'transAnnotation', 'note'];
+    const lines = rows.map((m) => [m.id, m.label, m.hanja, branchName(m), m.school, m.generation, m.generation == null ? '' : m.printedGeneration != null ? 'printed' : 'computed', m.folio, m.authorityId, m.authorityMatch,
       m.teachers.map((x) => x.label).join('; '), m.teachers.map((x) => x.id).join('; '), m.disciples.length, m.descendantCount, m.birth, m.death, m.original, m.translation, m.note]);
     saveFile('haedong-wonlyu-monks.csv', new Blob(['\uFEFF', [cols, ...lines].map((l) => l.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv' }));
   };
@@ -225,7 +230,8 @@ export function listView(model, params, { showOnMap }) {
   const el = h('article', { cls: 'view list-view' }, h('h1', {}, t.listTitle),
     h('div', { cls: 'filters' },
       h('label', { cls: 'field grow' }, h('span', {}, t.filterText), text),
-      select(t.school, 'branch', BRANCHES.map((b) => [b.key, t.branch[b.key]])), select(t.generation, 'gen', gens.map((g) => [String(g), t.genN(g)])),
+      select(t.line, 'branch', BRANCHES.map((b) => [b.key, t.branch[b.key]])),
+      schools.length ? select(t.school, 'school', schools.map((s) => [s, schoolName(s)])) : null, select(t.generation, 'gen', gens.map((g) => [String(g), t.genN(g)])),
       h('fieldset', {}, [['dates', t.fDates], ['anno', t.fAnno], ['note', t.fNote], ['edition', t.fEdition], ['disc', t.fDisc]].map(([k, l]) => h('label', { cls: 'check' },
         h('input', { type: 'checkbox', checked: state.has.has(k), onchange: (e) => { state.has[e.target.checked ? 'add' : 'delete'](k); update(); } }), l))),
       under ? h('p', { cls: 'under' }, t.under(nameOf(under))) : null),
