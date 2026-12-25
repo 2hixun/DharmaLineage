@@ -14,6 +14,9 @@ export const BRANCHES = [
   { key: 'naong', head: '0', color: '#4E5A55' },
   { key: 'other', head: null, color: '#8E9B95' },
 ];
+// 한 승려가 둘로 나뉘어 있던 것을 합치면서 없어진 id. 이미 공유된 주소를 살린다.
+const MERGED = { 955: '954', 1175: '1174' };
+
 export const BRANCH = Object.fromEntries(BRANCHES.map((b) => [b.key, b]));
 
 const EDITION_NOTE = /(규장각|동국대|고려대|국중도|용화사)[Ⓐ-Ⓩ].*(삭제|인쇄)/;
@@ -59,6 +62,7 @@ export function buildModel(raw) {
     };
   });
   const byId = new Map(monks.map((m) => [m.id, m]));
+  for (const [gone, kept] of Object.entries(MERGED)) if (!byId.has(gone) && byId.has(kept)) byId.set(gone, byId.get(kept));
   const edges = [];
   for (const e of raw.edges) {
     const s = byId.get(String(e.source));
